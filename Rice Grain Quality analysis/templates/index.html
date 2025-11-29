@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice Grain Quality Analysis</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 { color: black; }
+        .upload-box {
+            background: rgba(26, 20, 20, 0.8);
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+        input[type="file"] {
+            font-size: 16px;
+            padding: 10px;
+        }
+        button {
+            padding: 10px 25px;
+            margin-top: 10px;
+            background: white;
+            color: #3498db;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Rice Grain Quality Analysis</h1>
+
+    <div class="upload-box">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <br><br>
+            <button type="submit">✨ Process Image ✨</button>
+        </form>
+    </div>
+
+</body>
+</html>

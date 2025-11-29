@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <title>Image Processing Result</title>
+</head>
+<body style="font-family: 'Comic Sans MS', cursive; background: linear-gradient(135deg, #FFB6C1, #87CEFA); color: #333; text-align: center; padding: 20px;">
+
+    <h1 style="color: #3498db; font-size: 2em;">Processed Image</h1>
+    <img src="data:image/jpeg;base64,{{ processed_image[0] }}" 
+         alt="Processed Image" 
+         style="max-width: 100%; height: auto; box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); border-radius: 15px; margin-bottom: 20px;">
+
+    <h2 style="color: #e74c3c; margin-top: 20px; font-size: 1.8em;">Filter Images</h2>
+    <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; margin-top: 15px;">
+        <img src="data:image/jpeg;base64,{{ processed_image[1] }}" style="max-width: 18%; border-radius: 15px;">
+        <img src="data:image/jpeg;base64,{{ processed_image[2] }}" style="max-width: 18%; border-radius: 15px;">
+        <img src="data:image/jpeg;base64,{{ processed_image[3] }}" style="max-width: 18%; border-radius: 15px;">
+        <img src="data:image/jpeg;base64,{{ processed_image[4] }}" style="max-width: 18%; border-radius: 15px;">
+        <img src="data:image/jpeg;base64,{{ processed_image[5] }}" style="max-width: 18%; border-radius: 15px;">
+    </div>
+
+    {% if processed_image[6] %}
+    <h2 style="color: #27ae60; margin-top: 20px; font-size: 1.8em;">Rice Grain Information</h2>
+
+    <table border="1" style="margin: 20px auto; border-collapse: collapse; background-color: #fff; border-radius: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);">
+        <thead>
+            <tr>
+                <th style="padding: 15px; background-color: #3498db; color: #fff;">Aspect Ratio</th>
+                <th style="padding: 15px; background-color: #3498db; color: #fff;">Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for info in processed_image[6] %}
+            <tr>
+                <td style="padding: 15px;">{{ info[0] }}</td>
+                <td style="padding: 15px;">{{ info[1] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p style="font-size: 2em; color: #333; font-weight: bold;">
+        Average Aspect Ratio: {{ processed_image[7] }} ({{ get_classification(processed_image[7]) }})
+    </p>
+    {% endif %}
+
+    <!-- PIE CHART -->
+    <h2 style="color: #e74c3c; margin-top: 20px; font-size: 1.8em;">Dust vs Grain Pie Chart</h2>
+    <img src="/static/pie_chart.png" 
+         style="max-width: 40%; border-radius: 15px; margin-top: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.2);">
+
+    <!-- BAR CHART -->
+    <h2 style="color: #8e44ad; margin-top: 20px; font-size: 1.8em;">Grain Count Chart</h2>
+    <canvas id="riceChart" style="max-width: 60%; margin: 20px auto;"></canvas>
+
+    <script>
+        var counts = {{ processed_image[8] | tojson }};
+        var ctx = document.getElementById('riceChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(counts),
+                datasets: [{
+                    label: 'Number of Grains',
+                    data: Object.values(counts),
+                    backgroundColor: 'rgba(75, 192, 192, 0.3)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+
+    <!-- DUST & GRAIN PERCENTAGES -->
+    <h2 style="color: #c0392b; margin-top: 20px; font-size: 1.8em;">Grain Percentage</h2>
+    <p style="font-size: 2em; color: #333; font-weight: bold;">
+        Dust Percentage: {{ processed_image[9] }}%
+    </p>
+    <p style="font-size: 2em; color: #333; font-weight: bold;">
+        Rice Grain Percentage: {{ processed_image[10] }}%
+    </p>
+
+</body>
+</html>
